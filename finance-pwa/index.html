@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Мои финансы</title>
+  <meta name="description" content="Учёт доходов и расходов">
+  <meta name="theme-color" content="#4f6ef7">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Финансы">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Мои финансы</h1>
+  </header>
+
+  <main>
+    <!-- Баланс -->
+    <section class="balance-card">
+      <div class="balance-label">Баланс за месяц</div>
+      <div class="balance-amount" id="monthBalance">0 ₽</div>
+      <div class="balance-row">
+        <div class="stat income">
+          <span class="stat-arrow">↑</span>
+          <div>
+            <div class="stat-label">Доходы</div>
+            <div class="stat-value" id="monthIncome">0 ₽</div>
+          </div>
+        </div>
+        <div class="stat expense">
+          <span class="stat-arrow">↓</span>
+          <div>
+            <div class="stat-label">Расходы</div>
+            <div class="stat-value" id="monthExpense">0 ₽</div>
+          </div>
+        </div>
+      </div>
+      <div class="month-nav">
+        <button id="prevMonth" aria-label="Предыдущий месяц">‹</button>
+        <span id="monthLabel"></span>
+        <button id="nextMonth" aria-label="Следующий месяц">›</button>
+      </div>
+    </section>
+
+    <!-- Форма добавления -->
+    <section class="card add-form">
+      <div class="type-toggle">
+        <button type="button" class="toggle-btn active" data-type="expense">Расход</button>
+        <button type="button" class="toggle-btn" data-type="income">Доход</button>
+      </div>
+
+      <form id="txForm" autocomplete="off">
+        <input type="number" id="amount" class="amount-input" placeholder="0" step="0.01" min="0" inputmode="decimal" required>
+
+        <select id="category" required></select>
+
+        <input type="date" id="date" required>
+
+        <input type="text" id="note" class="note-input" placeholder="Заметка (необязательно)" maxlength="60">
+
+        <button type="submit" class="save-btn">Добавить</button>
+      </form>
+    </section>
+
+    <!-- Фильтр и список -->
+    <section class="card list-section">
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="income">Доходы</button>
+        <button class="filter-btn" data-filter="expense">Расходы</button>
+      </div>
+      <ul id="txList" class="tx-list"></ul>
+      <p id="emptyMsg" class="empty-msg">Пока нет операций за этот месяц.<br>Добавьте первую! 🎉</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
